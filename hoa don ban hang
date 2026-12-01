@@ -1,0 +1,249 @@
+#include<stdio.h>
+#include<string>
+#include<iostream>
+
+using namespace std;
+
+class HoaDon;
+
+class Nguoi_Ban{
+	private:
+		string hoten;
+		int manguoiban;
+		string diachi;
+		int masothue;
+	public:
+		Nguoi_Ban();
+		void nhap();
+		void in();
+		friend class HoaDon;
+};
+
+Nguoi_Ban::Nguoi_Ban(){
+	hoten="";
+	manguoiban=0;
+	diachi="";
+	masothue=0;
+}
+
+void Nguoi_Ban::nhap(){
+	cout<<"Nhap ten nguoi ban: ";	getline(cin, hoten);
+	cout<<"Nhap ma nguoi ban: ";	cin>>manguoiban;
+	cout<<"Nhap dia chi nguoi ban: ";	getline(cin, diachi);
+	cout<<"Nhap ma so thue nguoi ban: ";	cin>>masothue;
+}
+
+void Nguoi_Ban::in(){
+	cout<<"	Ten nguoi ban: "<<hoten<<endl;
+	cout<<"	Ma nguoi ban: "<<manguoiban<<endl;
+	cout<<"	Dia chi nguoi ban: "<<diachi<<endl;
+	cout<<"	Ma so thue nguoi ban: "<<masothue<<endl;
+}
+
+class Nguoi_Mua{
+	private:
+		string hoten;
+		int manguoiban;
+		string diachi;
+		int sdt;
+	public:
+		Nguoi_Mua();
+		void nhap();
+		void in();
+		friend class HoaDon;
+};
+
+Nguoi_Mua::Nguoi_Mua(){
+	hoten="";
+	manguoiban=0;
+	diachi="";
+	sdt=0;
+}
+
+void Nguoi_Mua::nhap(){
+	cout<<"Nhap ten nguoi mua: ";	getline(cin, hoten);
+	cout<<"Nhap ma nguoi mua: ";	cin>>manguoiban;
+	cout<<"Nhap dia chi nguoi mua: ";	getline(cin, diachi);
+	cout<<"Nhap so dien thoai nguoi mua: ";	cin>>sdt;
+}
+
+void Nguoi_Mua::in(){
+	cout<<"	Ten nguoi mua: "<<hoten<<endl;
+	cout<<"	Ma nguoi mua: "<<manguoiban<<endl;
+	cout<<"	Dia chi nguoi mua: "<<diachi<<endl;
+	cout<<"	So dien thoai nguoi mua: "<<sdt<<endl;
+}
+
+class MatHang{
+	private:
+		string tenmh;
+		int soluong;
+		string donvitinh;
+		int dongia;
+	public:
+		MatHang();
+		string getTenmh();
+		void nhap();
+		void in();
+		float thanhtien();
+		friend class HoaDon;
+};
+
+MatHang::MatHang(){
+	tenmh="";
+	soluong=0;
+	donvitinh="";
+	dongia=0;
+}
+
+string MatHang::getTenmh(){
+	return tenmh;
+}
+
+void MatHang::nhap(){
+	cout<<"Nhap ten mat hang: ";	getline(cin, tenmh);
+	cout<<"Nhap so luong mat hang: ";	cin>>soluong;
+	cout<<"Nhap don vi tinh mat hang: ";	getline(cin, donvitinh);
+	cout<<"Nhap don gia mat hang: ";	cin>>dongia;
+}
+
+void MatHang::in(){
+	cout<<"Ten mat hang	So luong	Don vi tinh	 Don gia"<<endl;
+	cout<<"	"<<tenmh;
+	cout<<"   	"<<soluong;
+	cout<<"	    	"<<donvitinh;					
+	cout<<"	    	"<<dongia<<endl;
+}
+
+float MatHang::thanhtien(){
+	return dongia*soluong;
+}
+
+class HoaDon{
+	private:
+		Nguoi_Ban x;
+		Nguoi_Mua y;
+		int soloaimh;
+		MatHang *a;
+	public:
+		HoaDon();
+		void nhap();
+		void in();
+		float TongTien();
+		void sapxep();
+		int timkiem();
+};
+
+HoaDon::HoaDon(){
+	soloaimh=0;
+	a=NULL;
+}
+
+void HoaDon::nhap(){
+	cout<<"Nhap thong tin nguoi ban: "<<endl;
+	x.nhap();
+	cout<<"Nhap thong tin nguoi mua: "<<endl;
+	y.nhap();
+	cout<<"Nhap so loai mat hang: ";
+	cin>>soloaimh;
+	a = new MatHang[soloaimh];
+	for(int i=0;i<soloaimh;i++){
+		a[i].nhap();
+	}
+}
+
+void HoaDon::in(){
+	cout<<"     HOA DON BAN HANG"<<endl;
+	cout<<"Thong tin nguoi ban: "<<endl;
+	x.in();
+	cout<<"Thong tin nguoi mua: "<<endl;
+	y.in();
+	cout<<"So loai mat hang: "<<soloaimh<<endl;
+	for(int i=0;i<soloaimh;i++){
+		a[i].in();
+	}
+	cout<<"Tong tien: "<<TongTien()<<endl;
+}
+
+float HoaDon::TongTien(){
+	float tongtien=0;
+	for(int i=0;i<soloaimh;i++){
+		tongtien += a[i].thanhtien();
+	}
+	return tongtien;
+}
+
+void HoaDon::sapxep(){
+	MatHang temp;
+	for(int i=0;i<soloaimh-1;i++){
+		for(int j=i+1;j<soloaimh;j++){
+			if(a[i].getTenmh()>a[j].getTenmh()){
+				temp=a[i];
+				a[i]=a[j];
+				a[j]=temp;
+			}
+		}
+	}
+}
+
+int HoaDon::timkiem(string tenmh){
+	for(int i=0;i<soloaimh;i++){
+		if(a[i].getTenmh() == tenmh){
+			return i;
+		}
+	}
+	return -1;
+}
+
+int main(){
+	HoaDon *hd;
+	int i=0;
+	int chay=0;
+	cout<<"1.Thêm Hoa Don"<<endl;
+	cout<<"2.Hien thi Hoa Don"<<endl;
+	cout<<"3.Tim kiem thông tin mat hang trong Hoa Don"<<endl;
+	cout<<"4.Sap xep hoa don"<<endl;
+	cout<<"5.Thoat chuong trinh"<<endl;
+	
+	do{
+		
+		int chon;
+		cout<<"Chon 1 noi dung de thuc hien: "; cin>>chon;
+		switch(chon){
+			case 1:
+				hd[i].nhap() ;
+				cout<<"Them Hoa Don thanh cong"<<endl;
+				i++;
+				break;
+			case 2:
+				if(i==0){
+					cout<<"Chua co Hoa Don"<<endl;
+					break;
+				}
+				hd[i].in();
+				break;
+			case 3:
+				if(i==0){
+					cout<<"Chua co Hoa Don. Vui long them hoa don truoc khi thuc hien"<<endl;
+					break;
+				}
+				string ten;
+				cout<<"Nhap ten mat hang:  "; getline(cin, ten);
+				int kq=hd[i].timkiem() ;
+				if(kq==-1){
+					cout<<"Mat hang tren khong co trong hoa don"<<endl;
+					break;
+				}
+				else{
+					cout<< "Mat hang tren o vi tri thu "<<kq<<" trong hoa don"<<endl;
+					break;
+				}
+			case 4:
+				chay=1;
+				break;	
+			 
+		}while(chay=0)
+	}
+	
+	return 0;
+}
